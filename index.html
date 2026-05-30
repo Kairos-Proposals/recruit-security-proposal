@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>採用サイト制作提案 | Kairos</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112240;
+    --navy-light: #1e3a5f;
+    --accent: #00b4d8;
+    --accent-soft: #90e0ef;
+    --white: #f0f4f8;
+    --gray: #8892a4;
+    --line: rgba(0,180,216,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 80px 24px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,180,216,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(0,100,160,0.1) 0%, transparent 60%);
+  }
+
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,180,216,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,180,216,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 80%);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 32px;
+    position: relative;
+    background: rgba(0,180,216,0.05);
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .hero h1 strong {
+    font-weight: 600;
+    background: linear-gradient(135deg, #fff 0%, var(--accent-soft) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--gray);
+    font-weight: 300;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 600;
+    font-family: 'Space Mono', monospace;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--gray);
+    margin-top: 4px;
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── SECTION BASE ─── */
+  section {
+    padding: 100px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.5;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 48px;
+    letter-spacing: -0.02em;
+  }
+
+  h2 em {
+    font-style: normal;
+    color: var(--accent-soft);
+  }
+
+  /* ─── ABOUT SECTION ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .about-text p {
+    color: var(--gray);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+
+  .about-visual {
+    background: var(--navy-mid);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,180,216,0.15) 0%, transparent 70%);
+  }
+
+  .page-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .page-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.03);
+    border-left: 2px solid var(--accent);
+    font-size: 0.88rem;
+    transition: background 0.2s;
+  }
+
+  .page-item:hover {
+    background: rgba(0,180,216,0.08);
+  }
+
+  .page-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    opacity: 0.7;
+    min-width: 28px;
+  }
+
+  /* ─── MOCKUP SECTION ─── */
+  .mockup-section {
+    background: var(--navy-mid);
+    border-radius: 24px;
+    padding: 64px 48px;
+    margin: 0 -24px;
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mockup-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 40% at 100% 0%, rgba(0,180,216,0.08) 0%, transparent 60%);
+  }
+
+  .mockup-browser {
+    background: #070f1e;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+    position: relative;
+  }
+
+  .browser-bar {
+    background: #0d1b2e;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .browser-dots {
+    display: flex; gap: 6px;
+  }
+
+  .browser-dots span {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  .browser-dots span:nth-child(1) { background: #ff5f57; }
+  .browser-dots span:nth-child(2) { background: #febc2e; }
+  .browser-dots span:nth-child(3) { background: #28c840; }
+
+  .browser-url {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 11px;
+    color: var(--gray);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ─── MOCK SITE CONTENT ─── */
+  .mock-site {
+    min-height: 420px;
+  }
+
+  .mock-nav {
+    background: rgba(10,22,40,0.95);
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mock-logo {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+
+  .mock-logo span {
+    color: var(--accent);
+  }
+
+  .mock-nav-links {
+    display: flex;
+    gap: 24px;
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 0.05em;
+  }
+
+  .mock-hero {
+    padding: 60px 32px;
+    background: linear-gradient(135deg, #0a1628 0%, #112240 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    min-height: 280px;
+  }
+
+  .mock-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,180,216,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,180,216,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .mock-hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .mock-tag {
+    display: inline-block;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 9px;
+    padding: 3px 10px;
+    letter-spacing: 0.15em;
+    border-radius: 100px;
+    margin-bottom: 16px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .mock-h1 {
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    color: var(--white);
+  }
+
+  .mock-h1 strong {
+    font-weight: 600;
+    color: var(--accent-soft);
+  }
+
+  .mock-desc {
+    font-size: 11px;
+    color: var(--gray);
+    max-width: 360px;
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .mock-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  .mock-hero-badge {
+    position: absolute;
+    right: 32px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,180,216,0.1);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .mock-hero-badge .big-num {
+    font-size: 36px;
+    font-weight: 700;
+    font-family: 'Space Mono', monospace;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .mock-hero-badge .big-label {
+    font-size: 9px;
+    color: var(--gray);
+    margin-top: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── FEATURES SECTION ─── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .feature-card {
+    background: var(--navy-mid);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px 28px;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .feature-card:hover {
+    border-color: rgba(0,180,216,0.4);
+    transform: translateY(-4px);
+  }
+
+  .feature-card:hover::before {
+    opacity: 1;
+  }
+
+  .feature-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: rgba(0,180,216,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+  }
+
+  .feature-card h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .feature-card p {
+    font-size: 0.85rem;
+    color: var(--gray);
+    line-height: 1.8;
+  }
+
+  /* ─── PROCESS ─── */
+  .process-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .process-list::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .process-item {
+    display: flex;
+    gap: 32px;
+    padding: 28px 0;
+    padding-left: 64px;
+    position: relative;
+  }
+
+  .process-dot {
+    position: absolute;
+    left: 16px;
+    top: 36px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .process-dot::after {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .process-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    min-width: 24px;
+    padding-top: 2px;
+  }
+
+  .process-content h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .process-content p {
+    font-size: 0.85rem;
+    color: var(--gray);
+    line-height: 1.8;
+  }
+
+  .process-duration {
+    margin-left: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    opacity: 0.7;
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+
+  /* ─── PRICE ─── */
+  .price-box {
+    background: var(--navy-mid);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 56px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .price-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,180,216,0.07) 0%, transparent 60%);
+  }
+
+  .price-amount {
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 600;
+    font-family: 'Space Mono', monospace;
+    color: var(--accent);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    position: relative;
+  }
+
+  .price-unit {
+    font-size: 1rem;
+    color: var(--gray);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    margin-top: 8px;
+    position: relative;
+  }
+
+  .price-includes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 32px;
+    position: relative;
+  }
+
+  .price-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,180,216,0.08);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: var(--accent-soft);
+  }
+
+  .price-tag::before {
+    content: '✓';
+    font-size: 10px;
+    color: var(--accent);
+  }
+
+  .price-note {
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--gray);
+    position: relative;
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    text-align: center;
+    padding: 80px 24px 120px;
+  }
+
+  .cta-section h2 {
+    margin-bottom: 16px;
+  }
+
+  .cta-section p {
+    color: var(--gray);
+    margin-bottom: 40px;
+    font-size: 0.95rem;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--accent);
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 16px 40px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.03em;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,180,216,0.3);
+  }
+
+  .cta-sub {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--gray);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .mockup-section { padding: 40px 24px; margin: 0; border-radius: 16px; }
+    .mock-nav-links { display: none; }
+    .mock-hero-badge { display: none; }
+    .process-item { flex-direction: column; gap: 8px; }
+    .process-duration { margin-left: 0; }
+    .price-box { padding: 40px 24px; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-badge">KAIROS PROPOSAL · 2026</div>
+  <h1><strong>採用サイト</strong>制作提案</h1>
+  <p class="hero-sub">サイバーセキュリティ企業 × 採用ブランディング</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">7</div>
+      <div class="stat-label">提案ページ数</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4-5w</div>
+      <div class="stat-label">想定納期</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">¥165k</div>
+      <div class="stat-label">税込お見積もり</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="fade-up">
+  <div class="section-label">01 — OVERVIEW</div>
+  <h2>採用サイトが担う<br><em>役割</em>を再定義する</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>コーポレートサイトが「会社を知ってもらう場所」だとすれば、採用サイトは「ここで働くイメージを持ってもらう場所」です。</p>
+      <p>サイバーセキュリティという専門性の高い領域において、エンジニア・営業人材の双方に「信頼感」「成長環境」「チームの雰囲気」を伝えるには、情報設計とビジュアルの両面から戦略的にアプローチする必要があります。</p>
+      <p>今回は既存コーポレートサイトとのトーン統一を意識しながら、採用特化の訴求ポイントを整理してサイトを構築します。</p>
+    </div>
+    <div class="about-visual">
+      <div class="page-list">
+        <div class="page-item"><span class="page-num">P1</span>採用TOP（FV・キャッチコピー・CTA）</div>
+        <div class="page-item"><span class="page-num">P2</span>会社説明・ビジョン</div>
+        <div class="page-item"><span class="page-num">P3</span>社員インタビュー（ポップアップ形式）</div>
+        <div class="page-item"><span class="page-num">P4</span>座談会コンテンツ</div>
+        <div class="page-item"><span class="page-num">P5</span>1日の仕事の流れ（1部署分）</div>
+        <div class="page-item"><span class="page-num">P6</span>働き方・福利厚生</div>
+        <div class="page-item"><span class="page-num">P7</span>採用情報・応募フォーム</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOCKUP -->
+<section style="padding: 60px 24px; max-width: 1100px; margin: 0 auto;">
+  <div class="section-label fade-up">02 — DESIGN IMAGE</div>
+  <h2 class="fade-up">デザイン<em>イメージ</em></h2>
+  <div class="mockup-section fade-up">
+    <div class="mockup-browser">
+      <div class="browser-bar">
+        <div class="browser-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="browser-url">https://[company]-recruit.jp/</div>
+      </div>
+      <div class="mock-site">
+        <div class="mock-nav">
+          <div class="mock-logo">CYBER<span>SEC</span> RECRUIT</div>
+          <div class="mock-nav-links">
+            <span>会社について</span>
+            <span>社員インタビュー</span>
+            <span>働き方</span>
+            <span>採用情報</span>
+          </div>
+        </div>
+        <div class="mock-hero">
+          <div class="mock-hero-content">
+            <div class="mock-tag">RECRUITING 2026</div>
+            <div class="mock-h1">
+              セキュリティで、<br>
+              <strong>社会インフラを守る</strong>仕事。
+            </div>
+            <div class="mock-desc">
+              私たちは、デジタル社会の安全を最前線で支えています。<br>
+              専門知識と仲間と共に、あなたのキャリアを次のステージへ。
+            </div>
+            <div class="mock-cta">採用情報を見る →</div>
+          </div>
+          <div class="mock-hero-badge">
+            <div class="big-num">98%</div>
+            <div class="big-label">顧客継続率</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top: 24px; font-size: 12px; color: var(--gray); font-family: 'Space Mono', monospace; letter-spacing: 0.08em;">
+      ※ イメージ案です。実際の文章・数値はヒアリング後に調整します
+    </p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="fade-up">
+  <div class="section-label">03 — APPROACH</div>
+  <h2>制作における<br><em>3つのこだわり</em></h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3>ターゲット別の訴求設計</h3>
+      <p>エンジニアには「技術環境・裁量・成長機会」、営業人材には「社会貢献性・チーム・キャリアパス」と、職種別に刺さるポイントを構成から設計します。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <h3>セキュリティ企業らしいトーン</h3>
+      <p>青系の落ち着いた配色・フラットデザイン・シンプルなレイアウトで、信頼感・先進性・専門性を視覚的に表現。参考サイトのトーンを踏まえた設計にします。</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>コーポレートサイトとの統一感</h3>
+      <p>既存コーポレートサイトのデザインを確認した上で、フォント・カラー・余白感を統一。採用特化の内容でありながら、ブランドの一貫性を維持します。</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="fade-up">
+  <div class="section-label">04 — SCHEDULE</div>
+  <h2>制作<em>スケジュール</em></h2>
+  <div class="process-list">
+    <div class="process-item">
+      <div class="process-dot"></div>
+      <div class="process-num">01</div>
+      <div class="process-content">
+        <h3>要件ヒアリング・構成整理</h3>
+        <p>既存コーポレートサイトの確認、ターゲット像の深掘り、各ページの掲載内容を整理します。ワイヤーフレームの方向性もこの段階で決定します。</p>
+      </div>
+      <div class="process-duration">約1週間</div>
+    </div>
+    <div class="process-item">
+      <div class="process-dot"></div>
+      <div class="process-num">02</div>
+      <div class="process-content">
+        <h3>デザイン制作・確認</h3>
+        <p>TOPページのデザインカンプを先行提出し、方向性を確認後に全ページへ展開。修正回数は2回まで含みます。</p>
+      </div>
+      <div class="process-duration">1〜2週間</div>
+    </div>
+    <div class="process-item">
+      <div class="process-dot"></div>
+      <div class="process-num">03</div>
+      <div class="process-content">
+        <h3>コーディング・実装</h3>
+        <p>社員インタビューのポップアップ実装、採用フォーム設置、スマホ対応まで一括対応。公開前の最終確認も実施します。</p>
+      </div>
+      <div class="process-duration">1〜2週間</div>
+    </div>
+    <div class="process-item">
+      <div class="process-dot"></div>
+      <div class="process-num">04</div>
+      <div class="process-content">
+        <h3>公開・納品</h3>
+        <p>動作確認後に納品。公開後1週間は軽微な修正に無償対応します。</p>
+      </div>
+      <div class="process-duration">合計 4〜5週間</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="fade-up">
+  <div class="section-label">05 — ESTIMATE</div>
+  <h2>お<em>見積もり</em></h2>
+  <div class="price-box">
+    <div class="price-amount">¥165,000</div>
+    <div class="price-unit">税込 / 全工程一式</div>
+    <div class="price-includes">
+      <span class="price-tag">企画・構成提案</span>
+      <span class="price-tag">デザイン制作</span>
+      <span class="price-tag">コーディング実装</span>
+      <span class="price-tag">社員インタビューポップアップ</span>
+      <span class="price-tag">採用フォーム設置</span>
+      <span class="price-tag">スマホ対応（レスポンシブ）</span>
+      <span class="price-tag">修正対応（2回まで）</span>
+    </div>
+    <div class="price-note">※ ページ構成・修正回数によって調整可能です。まずはお気軽にご相談ください。</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section fade-up">
+  <h2>まずは<em>お気軽に</em><br>ご相談ください</h2>
+  <p>ヒアリングは無料です。方向性が合わないと感じた場合も、遠慮なくおっしゃってください。</p>
+  <div class="cta-sub">Kairos 渋谷 · CrowdWorks メッセージにてご連絡ください</div>
+</div>
+
+<footer>
+  KAIROS · WEB PRODUCTION TEAM · 2026
+</footer>
+
+<script>
+  // Intersection Observer for fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Initial visibility for hero
+  setTimeout(() => {
+    document.querySelectorAll('.fade-up').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        el.classList.add('visible');
+      }
+    });
+  }, 100);
+</script>
+</body>
+</html>
